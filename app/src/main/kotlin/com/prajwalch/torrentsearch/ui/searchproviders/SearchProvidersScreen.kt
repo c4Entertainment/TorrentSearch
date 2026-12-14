@@ -212,6 +212,7 @@ fun SearchProvidersScreen(
                 }
 
                 SearchProviderFilterRow(
+                    categories = uiState.categories,
                     category = uiState.filter.category,
                     onCategorySelect = viewModel::toggleCategory,
                     protection = uiState.filter.protection,

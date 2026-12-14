@@ -30,6 +30,7 @@ import com.prajwalch.torrentsearch.ui.theme.spaces
 
 @Composable
 fun SearchProviderFilterRow(
+    categories: List<Category>,
     category: Category,
     onCategorySelect: (Category) -> Unit,
     protection: SearchProviderProtection?,
@@ -53,6 +54,7 @@ fun SearchProviderFilterRow(
                 onClick = { showCategoryDropdownMenu = true },
             )
             CategoryDropdownMenu(
+                categories = categories,
                 expanded = showCategoryDropdownMenu,
                 onDismiss = { showCategoryDropdownMenu = false },
                 selectedCategory = category,
@@ -112,6 +114,7 @@ private fun CategoryFilterChip(
 
 @Composable
 private fun CategoryDropdownMenu(
+    categories: List<Category>,
     expanded: Boolean,
     onDismiss: () -> Unit,
     selectedCategory: Category?,
@@ -123,7 +126,7 @@ private fun CategoryDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismiss,
     ) {
-        Category.entries.forEach {
+        categories.forEach {
             DropdownMenuItem(
                 text = { Text(categoryStringResource(it)) },
                 onClick = { onCategorySelect(it) },

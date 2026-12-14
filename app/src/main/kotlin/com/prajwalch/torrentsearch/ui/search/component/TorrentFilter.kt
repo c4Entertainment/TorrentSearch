@@ -39,6 +39,7 @@ fun TorrentFilter(
     onDeselectAllSearchProviders: () -> Unit,
     onInvertSearchProvidersSelection: () -> Unit,
     onUpdateCategory: (Category) -> Unit,
+    onEnableMoreProviders: () -> Unit,
     modifier: Modifier = Modifier,
     enableDeadTorrentsFilter: Boolean = true,
     enableSearchProvidersFilter: Boolean = true,
@@ -57,6 +58,10 @@ fun TorrentFilter(
             onSelectAll = onSelectAllSearchProviders,
             onDeselectAll = onDeselectAllSearchProviders,
             onInvertSelection = onInvertSearchProvidersSelection,
+            onEnableMoreProviders = {
+                showSearchProviderFilter = false
+                onEnableMoreProviders()
+            },
         )
     }
 

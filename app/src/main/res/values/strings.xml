@@ -286,8 +286,8 @@
     <string name="therarbg_unsafe_reason">Clone of original RARBG with many fake torrents. Use extreme caution.</string>
     <string name="choose_providers_title">Choose search providers</string>
     <string name="choose_providers_text">No search provider is enabled. Pick the sites you want to search. You can change them later in Settings › Search providers.</string>
+    <string name="choose_providers_text_edit">Turn on the providers you want to search, or turn some off.</string>
+    <string name="search_filter_providers_enable_more">Enable more providers…</string>
     <string name="choose_providers_filter_hint">Filter providers</string>
-    <string name="choose_providers_none_match">No providers match.</string>
-    <string name="choose_providers_selected_count">%1$d selected</string>
     <string name="choose_providers_confirm">Done</string>
 </resources>

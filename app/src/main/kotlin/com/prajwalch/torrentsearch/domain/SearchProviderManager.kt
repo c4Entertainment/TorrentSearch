@@ -3,12 +3,12 @@ package com.prajwalch.torrentsearch.domain
 import com.prajwalch.torrentsearch.data.repository.SettingsRepository
 import com.prajwalch.torrentsearch.data.repository.TorznabConfigRepository
 import com.prajwalch.torrentsearch.domain.model.Category
+import com.prajwalch.torrentsearch.domain.model.isAdultOnly
 import com.prajwalch.torrentsearch.domain.model.CloudflareProtectionStatus
 import com.prajwalch.torrentsearch.domain.model.SearchProviderInfo
 import com.prajwalch.torrentsearch.domain.model.SearchProviderOrigin
 import com.prajwalch.torrentsearch.domain.model.SearchProviderSafety
 import com.prajwalch.torrentsearch.domain.model.TorznabConfig
-import com.prajwalch.torrentsearch.domain.model.isUnsafe
 import com.prajwalch.torrentsearch.network.NetworkClient
 import com.prajwalch.torrentsearch.provider.LatestTorrentsProvider
 import com.prajwalch.torrentsearch.provider.MagnetUriProvider
@@ -44,6 +44,30 @@ class SearchProviderManager(
     private val networkClient: NetworkClient,
 ) {
     /**
+     * Returns a [Flow] of the providers the user can see and enable. While
+     * NSFW mode is off, adult-only providers are left out and the others
+     * don't show their adult categories.
+     */
+    fun getVisibleProviderInfos(): Flow<List<SearchProviderInfo>> =
+        combine(getProviderInfos(), settingsRepository.enableNSFWMode) { infos, nsfwMode ->
+            if (nsfwMode) return@combine infos
+            infos
+                .filterNot { it.supportedCategories.isAdultOnly() }
+                .map { info ->
+                    info.copy(supportedCategories = info.supportedCategories.filterNot { it.isNSFW }.toSet())
+                }
+        }
+
+    /**
+     * Returns a [Flow] of the categories providers can be filtered by: all of
+     * them, except adult ones while NSFW mode is off.
+     */
+    fun getVisibleCategories(): Flow<List<Category>> =
+        settingsRepository.enableNSFWMode.map { nsfwMode ->
+            Category.entries.filter { nsfwMode || !it.isNSFW }
+        }
+
+    /**
      * Returns a [Flow] of [SearchProviderInfo]s of all providers.
      */
     fun getProviderInfos(): Flow<List<SearchProviderInfo>> =
@@ -62,10 +86,9 @@ class SearchProviderManager(
         }
 
     /**
-     * Returns a [Flow] of providers count.
+     * Returns a [Flow] of the number of providers the user can see.
      */
-    fun getProvidersCount(): Flow<Int> = torznabConfigRepository.getConfigsCount()
-        .map { torznabConfigCount -> builtinProviders.size + torznabConfigCount }
+    fun getProvidersCount(): Flow<Int> = getVisibleProviderInfos().map { it.size }
 
     /**
      * Returns a [Flow] of enabled providers count.
@@ -207,13 +230,6 @@ class SearchProviderManager(
             .toSet()
     }
 
-    /**
-     * Saves the user's first choice of search providers. Nothing is enabled
-     * until this is called: there is no default or recommended set.
-     */
-    suspend fun chooseProviders(ids: Set<SearchProviderId>) {
-        settingsRepository.setEnabledProviderIds(filterLockedProviderIds(ids))
-    }
 
     /**
      * Disables the provider associated with the given ID.
@@ -230,21 +246,16 @@ class SearchProviderManager(
     }
 
     /**
-     * Disables all unsafe providers which are currently enabled.
+     * Disables the adult-only providers which are currently enabled. Called
+     * when NSFW mode is switched off, which also hides them from the list.
      */
-    suspend fun disableUnsafeProviders() {
-        val enabledProviders = getCurrentEnabledProviders()
-        val nsfwCategories = Category.entries.filter { it.isNSFW }
-
-        val unsafeProviderIds = enabledProviders
-            .filter { enabledProvider ->
-                nsfwCategories.any { it in enabledProvider.supportedCategories }
-                        || enabledProvider.safety.isUnsafe()
-            }
+    suspend fun disableAdultOnlyProviders() {
+        val adultOnlyProviderIds = getCurrentEnabledProviders()
+            .filter { it.supportedCategories.isAdultOnly() }
             .map { it.id }
             .toSet()
 
-        settingsRepository.removeEnabledProviderIds(unsafeProviderIds)
+        settingsRepository.removeEnabledProviderIds(adultOnlyProviderIds)
     }
 
     /**

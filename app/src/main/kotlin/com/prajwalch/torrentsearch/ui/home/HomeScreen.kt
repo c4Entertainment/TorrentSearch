@@ -29,6 +29,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -66,11 +67,18 @@ fun HomeScreen(
     val providersCheckState by viewModel.providersCheckState.collectAsStateWithLifecycle()
 
     // Nothing is enabled until the user picks providers themselves.
-    var askForProviders by rememberSaveable { mutableStateOf(true) }
-    if (uiState.settings.providersInitialized == false && askForProviders) {
+    var showProviderPicker by rememberSaveable { mutableStateOf(false) }
+    var askedForProviders by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(uiState.settings.providersInitialized) {
+        if (uiState.settings.providersInitialized == false && !askedForProviders) {
+            askedForProviders = true
+            showProviderPicker = true
+        }
+    }
+    if (showProviderPicker) {
         ChooseSearchProvidersSheet(
-            onDismiss = { askForProviders = false },
-            onChosen = {},
+            onDismiss = { showProviderPicker = false },
+            onChosen = { showProviderPicker = false },
         )
     }
 

@@ -113,7 +113,7 @@ class SettingsViewModel(
     fun enableNSFWMode(enable: Boolean) {
         viewModelScope.launch {
             settingsRepository.enableNSFWMode(enable = enable)
-            if (!enable) searchProvidersManager.disableUnsafeProviders()
+            if (!enable) searchProvidersManager.disableAdultOnlyProviders()
         }
     }
 

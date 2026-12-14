@@ -12,6 +12,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -40,6 +41,7 @@ fun SearchProviderFilterBottomSheet(
     onSelectAll: () -> Unit,
     onDeselectAll: () -> Unit,
     onInvertSelection: () -> Unit,
+    onEnableMoreProviders: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     ModalBottomSheet(modifier = modifier, onDismissRequest = onDismiss) {
@@ -58,6 +60,13 @@ fun SearchProviderFilterBottomSheet(
                 filterOptions = filterOptions,
                 onToggleSearchProvider = onToggleSearchProvider,
             )
+            // The chips only filter these results; this turns on more providers.
+            OutlinedButton(
+                onClick = onEnableMoreProviders,
+                modifier = Modifier.padding(bottom = MaterialTheme.spaces.large),
+            ) {
+                Text(stringResource(R.string.search_filter_providers_enable_more))
+            }
         }
     }
 }

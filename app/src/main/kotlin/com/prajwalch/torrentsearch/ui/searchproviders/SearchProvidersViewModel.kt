@@ -30,6 +30,7 @@ data class SearchProvidersUiState(
     val filter: SearchProviderFilter = SearchProviderFilter(),
     val totalNumProviders: Int = 0,
     val enabledProvidersCount: Int = 0,
+    val categories: List<Category> = emptyList(),
     val protectionUpdateState: ProtectionUpdateState = ProtectionUpdateState.Idle,
 )
 
@@ -60,7 +61,7 @@ class SearchProvidersViewModel(
     private val searchProviderManager: SearchProviderManager,
 ) : ViewModel() {
     private val providerInfosProcessor =
-        SearchProviderInfosProcessor(searchProviderManager.getProviderInfos())
+        SearchProviderInfosProcessor(searchProviderManager.getVisibleProviderInfos())
 
     private val protectionUpdateState =
         MutableStateFlow<ProtectionUpdateState>(ProtectionUpdateState.Idle)
@@ -71,13 +72,16 @@ class SearchProvidersViewModel(
             protectionUpdateState,
             searchProviderManager.getProvidersCount(),
             searchProviderManager.getEnabledProvidersCount(),
+            searchProviderManager.getVisibleCategories(),
         ) {
                 processorResult,
                 protectionUpdateState,
                 providersCount,
                 enabledProvidersCount,
+                categories,
             ->
             SearchProvidersUiState(
+                categories = categories,
                 filter = processorResult.filter,
                 searchProviders = processorResult.infos,
                 totalNumProviders = providersCount,

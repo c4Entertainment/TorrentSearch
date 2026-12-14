@@ -92,12 +92,22 @@ fun SearchScreen(
     // Shared text opens this screen directly, before any provider is chosen.
     val providersChosen by koinInject<SettingsRepository>().providersInitialized
         .collectAsStateWithLifecycle(initialValue = true)
-    var askForProviders by rememberSaveable { mutableStateOf(true) }
-    if (!providersChosen && askForProviders) {
-        ChooseSearchProvidersSheet(
-            onDismiss = { askForProviders = false },
-            onChosen = viewModel::refreshSearchResults,
-        )
+    // Also opened from the results' Providers filter to turn on more providers.
+    var showProviderPicker by rememberSaveable { mutableStateOf(false) }
+    var askedForProviders by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(providersChosen) {
+        if (!providersChosen && !askedForProviders) {
+            askedForProviders = true
+            showProviderPicker = true
+        }
+    }
+    if (showProviderPicker) {
+        // Toggles save straight away, so search again however the sheet closes.
+        val closePicker = {
+            showProviderPicker = false
+            viewModel.refreshSearchResults()
+        }
+        ChooseSearchProvidersSheet(onDismiss = closePicker, onChosen = closePicker)
     }
 
     val coroutineScope = rememberCoroutineScope()
@@ -247,6 +257,7 @@ fun SearchScreen(
                                 onDeselectAllSearchProviders = viewModel::deselectAllSearchProviders,
                                 onInvertSearchProvidersSelection = viewModel::invertSearchProvidersSelection,
                                 onUpdateCategory = viewModel::updateCategoryFilter,
+                                onEnableMoreProviders = { showProviderPicker = true },
                                 enableSearchProvidersFilter =
                                     searchState is SearchState.ResultsAvailable.Complete &&
                                             uiState.torrentFilter.providers.isNotEmpty(),
