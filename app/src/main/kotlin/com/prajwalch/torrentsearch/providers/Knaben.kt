@@ -51,7 +51,6 @@ class Knaben(private val networkClient: NetworkClient) :
         Category.Series,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = true
 
     private val resultsJsonParser = KnabenResultsJsonParser(id, name)
 

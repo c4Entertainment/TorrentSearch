@@ -37,7 +37,6 @@ class SubsPlease(private val networkClient: NetworkClient) :
     override val url = "https://subsplease.org"
     override val supportedCategories = setOf(Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsJsonParser = SubsPleaseResultsJsonParser(id, name, url)
     private val detailsPageParser = SubsPleaseDetailsPageParser(networkClient)

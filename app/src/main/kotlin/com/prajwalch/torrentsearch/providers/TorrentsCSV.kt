@@ -25,7 +25,6 @@ class TorrentsCSV(private val networkClient: NetworkClient) : SearchProvider {
     override val url = "https://torrents-csv.com"
     override val supportedCategories = setOf(Category.Other)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = true
 
     override suspend fun search(query: String, category: Category): List<Torrent> {
         val requestUrl = buildString {

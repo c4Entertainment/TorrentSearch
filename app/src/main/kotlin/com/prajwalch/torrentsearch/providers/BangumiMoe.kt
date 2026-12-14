@@ -35,7 +35,6 @@ class BangumiMoe(private val networkClient: NetworkClient) :
     override val url = "https://bangumi.moe"
     override val supportedCategories = setOf(Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsJsonParser = BangumiMoeResultsJsonParser(id, name, url)
 

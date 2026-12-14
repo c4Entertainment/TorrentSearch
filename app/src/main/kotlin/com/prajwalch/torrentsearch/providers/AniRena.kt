@@ -40,7 +40,6 @@ class AniRena(private val networkClient: NetworkClient) :
         Category.Other,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val categoryMap = mapOf(
         Category.Anime to "anime",

@@ -24,7 +24,6 @@ class FileMood(private val networkClient: NetworkClient) : SearchProvider, Torre
     override val url = "https://filemood.com"
     override val supportedCategories = setOf(Category.Other)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = FileMoodResultsPageParser(id, name)
 

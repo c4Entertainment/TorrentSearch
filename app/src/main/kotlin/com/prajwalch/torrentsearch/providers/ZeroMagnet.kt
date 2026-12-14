@@ -29,7 +29,6 @@ class ZeroMagnet(private val networkClient: NetworkClient) :
     override val url = "https://9mag.net"
     override val supportedCategories = setOf(Category.Porn)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = ZeroMagnetResultsPageParser(id, name)
 

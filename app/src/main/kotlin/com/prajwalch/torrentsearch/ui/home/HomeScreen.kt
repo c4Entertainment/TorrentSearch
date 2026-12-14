@@ -30,6 +30,9 @@ import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -39,10 +42,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.prajwalch.torrentsearch.R
 import com.prajwalch.torrentsearch.domain.model.Category
 import com.prajwalch.torrentsearch.ui.home.component.AppBranding
-import com.prajwalch.torrentsearch.ui.home.component.EnableSearchProvidersDialog
 import com.prajwalch.torrentsearch.ui.home.component.ProvidersCheckNotificationBar
 import com.prajwalch.torrentsearch.ui.home.component.RecentSearchesCard
 import com.prajwalch.torrentsearch.ui.home.component.SearchBox
+import com.prajwalch.torrentsearch.ui.providerpicker.ChooseSearchProvidersSheet
 import com.prajwalch.torrentsearch.ui.theme.spaces
 
 import org.koin.androidx.compose.koinViewModel
@@ -62,14 +65,12 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val providersCheckState by viewModel.providersCheckState.collectAsStateWithLifecycle()
 
-    if (uiState.settings.providersInitialized == false) {
-        EnableSearchProvidersDialog(
-            onDismiss = { viewModel.skipDefaultSearchProviders() },
-            onEnableRecommended = { viewModel.enableDefaultSearchProviders() },
-            onLetUserChoose = {
-                onNavigateToSearchProviders()
-                viewModel.skipDefaultSearchProviders()
-            },
+    // Nothing is enabled until the user picks providers themselves.
+    var askForProviders by rememberSaveable { mutableStateOf(true) }
+    if (uiState.settings.providersInitialized == false && askForProviders) {
+        ChooseSearchProvidersSheet(
+            onDismiss = { askForProviders = false },
+            onChosen = {},
         )
     }
 

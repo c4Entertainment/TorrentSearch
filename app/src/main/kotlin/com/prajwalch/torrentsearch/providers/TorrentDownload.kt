@@ -40,7 +40,6 @@ class TorrentDownload(private val networkClient: NetworkClient) :
         Category.Other,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = TorrentDownloadResultsParser(id, name)
 

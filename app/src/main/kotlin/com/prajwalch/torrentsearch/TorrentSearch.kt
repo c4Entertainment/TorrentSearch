@@ -12,12 +12,11 @@ import com.prajwalch.torrentsearch.di.databaseModule
 import com.prajwalch.torrentsearch.di.domainModule
 import com.prajwalch.torrentsearch.di.networkModule
 import com.prajwalch.torrentsearch.di.repositoryModule
-import com.prajwalch.torrentsearch.domain.SearchProviderManager
 import com.prajwalch.torrentsearch.domain.model.Category
 import com.prajwalch.torrentsearch.domain.model.DarkTheme
 import com.prajwalch.torrentsearch.domain.model.SearchTarget
-import com.prajwalch.torrentsearch.providers.Torrentio
 import com.prajwalch.torrentsearch.ui.main.MainActivity
+import com.prajwalch.torrentsearch.ui.providerpicker.ChooseSearchProvidersSheet
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,18 +67,14 @@ object TorrentSearch {
             androidContext(context.applicationContext)
             torrentSearchModules()
         }.koin
-
-        // The standalone app asks about this in a dialog on its Home screen, but
-        // host apps open the Search screen directly, so the dialog never shows.
-        scope.launch {
-            val settings = koin.get<SettingsRepository>()
-            if (settings.currentEnabledProviderIds() == null) {
-                koin.get<SearchProviderManager>().enableDefaultSearchProviders()
-            }
-            // Providers added as defaults after the list was first saved.
-            settings.enableNewDefaultProviderOnce(Torrentio.ID)
-        }
     }
+
+    /**
+     * Whether the user has chosen which search providers to use. Until they
+     * have, none is enabled: show [ChooseSearchProvidersSheet] before searching.
+     */
+    suspend fun hasChosenProviders(): Boolean =
+        koin.get<SettingsRepository>().currentEnabledProviderIds() != null
 
     /**
      * Returns an intent that opens TorrentSearch, searching for [query] in

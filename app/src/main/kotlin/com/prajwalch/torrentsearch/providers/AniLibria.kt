@@ -35,7 +35,6 @@ class AniLibria(private val networkClient: NetworkClient) : SearchProvider {
     override val url = "https://www.anilibria.top"
     override val supportedCategories = setOf(Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     override suspend fun search(query: String, category: Category): List<Torrent> {
         val searchUrl = buildString {

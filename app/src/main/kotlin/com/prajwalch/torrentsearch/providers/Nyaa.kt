@@ -37,7 +37,6 @@ class Nyaa(private val networkClient: NetworkClient) :
         Category.Series,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = true
     override val alternateUrlDomains = listOf("https://nyaa.iss.ink")
 
     private val categoryMap = mapOf(

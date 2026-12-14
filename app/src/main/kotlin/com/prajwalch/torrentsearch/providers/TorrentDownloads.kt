@@ -43,7 +43,6 @@ class TorrentDownloads(private val networkClient: NetworkClient) :
         Category.Other,
     )
     override val isCloudflareProtected = true
-    override val enabledByDefault = true
 
     private val resultsPageParser = TorrentDownloadsResultsPageParser(id, name)
 

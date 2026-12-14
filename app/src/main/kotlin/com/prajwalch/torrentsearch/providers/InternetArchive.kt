@@ -35,7 +35,6 @@ class InternetArchive(private val networkClient: NetworkClient) :
         Category.Other,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsJsonParser = IAResultsJsonParser(id, name, url)
 

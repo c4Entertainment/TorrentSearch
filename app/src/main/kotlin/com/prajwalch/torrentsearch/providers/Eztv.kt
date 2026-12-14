@@ -36,7 +36,6 @@ class Eztv(private val networkClient: NetworkClient) : SearchProvider, TorrentDe
     override val supportedCategories = setOf(Category.Series)
     override val safety = SearchProviderSafety.Safe
     override val isCloudflareProtected = true
-    override val enabledByDefault = true
 
     private val resultsPageParser = EztvResultsPageParser(id, name)
     private val apiResultParser = EztvApiResultParser(id, name)

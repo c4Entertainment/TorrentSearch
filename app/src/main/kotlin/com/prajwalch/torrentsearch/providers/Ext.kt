@@ -52,7 +52,6 @@ class Ext(private val networkClient: NetworkClient) :
         Category.Porn,
         Category.Series,
     )
-    override val enabledByDefault = false
     override val isCloudflareProtected = true
 
     private val categoryMap = mapOf(

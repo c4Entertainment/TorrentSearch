@@ -62,7 +62,6 @@ class NoNameClub(private val networkClient: NetworkClient) :
         Category.Other,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val categoryToIdMap = mapOf(
         Category.Anime to 615,

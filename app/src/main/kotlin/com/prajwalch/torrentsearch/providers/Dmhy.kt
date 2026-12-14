@@ -38,7 +38,6 @@ class Dmhy(private val networkClient: NetworkClient) :
         Category.Other,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = DmhyResultsPageParser(id, name)
     private val categoryMap = mapOf(

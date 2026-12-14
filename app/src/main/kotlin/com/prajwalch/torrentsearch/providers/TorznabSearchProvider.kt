@@ -23,7 +23,6 @@ class TorznabSearchProvider(
     override val url = config.url
     override val supportedCategories = config.supportedCategories
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     /** Log tag for the current config. */
     private val tag = "$BASE_TAG($name)"

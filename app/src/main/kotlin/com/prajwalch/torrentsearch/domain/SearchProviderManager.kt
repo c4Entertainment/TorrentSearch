@@ -208,22 +208,11 @@ class SearchProviderManager(
     }
 
     /**
-     * Enables the default set of search providers.
+     * Saves the user's first choice of search providers. Nothing is enabled
+     * until this is called: there is no default or recommended set.
      */
-    suspend fun enableDefaultSearchProviders() {
-        val defaultProviderIds = builtinProviders
-            .filter { it.enabledByDefault && !it.isCloudflareProtected }
-            .map { it.id }
-            .toSet()
-
-        settingsRepository.setEnabledProviderIds(defaultProviderIds)
-    }
-
-    /**
-     * Skips enabling the default set of search providers.
-     */
-    suspend fun skipDefaultSearchProviders() {
-        settingsRepository.setEnabledProviderIds(emptySet())
+    suspend fun chooseProviders(ids: Set<SearchProviderId>) {
+        settingsRepository.setEnabledProviderIds(filterLockedProviderIds(ids))
     }
 
     /**

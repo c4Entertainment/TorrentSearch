@@ -186,17 +186,6 @@ class HomeViewModel(
         searchQuery.value = query
     }
 
-    fun enableDefaultSearchProviders() {
-        viewModelScope.launch {
-            searchProviderManager.enableDefaultSearchProviders()
-        }
-    }
-
-    fun skipDefaultSearchProviders() {
-        viewModelScope.launch {
-            searchProviderManager.skipDefaultSearchProviders()
-        }
-    }
 
     fun disableShowRecentSearches() {
         viewModelScope.launch {

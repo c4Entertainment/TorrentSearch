@@ -30,7 +30,6 @@ class Sukebei(private val networkClient: NetworkClient) :
     override val url = "https://sukebei.nyaa.si"
     override val supportedCategories = setOf(Category.Porn)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = SukebeiResultsPageParser(id, name)
 

@@ -70,12 +70,6 @@ interface SearchProvider {
     val isCloudflareProtected: Boolean get() = false
 
     /**
-     * Indicates whether the provider should be enabled when initializing
-     * providers for the very first time.
-     */
-    val enabledByDefault: Boolean
-
-    /**
      * Searches torrents for a given query and category.
      *
      * Any exceptions thrown from this function will be caught safely.

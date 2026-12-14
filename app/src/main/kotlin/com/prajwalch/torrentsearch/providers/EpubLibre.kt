@@ -34,7 +34,6 @@ class EpubLibre(private val networkClient: NetworkClient) :
     override val url = "https://epublibre.org"
     override val supportedCategories = setOf(Category.Books)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = EpubLibreResultsPageParser(id, name)
 

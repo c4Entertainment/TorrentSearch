@@ -48,6 +48,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import com.prajwalch.torrentsearch.R
+import com.prajwalch.torrentsearch.data.repository.SettingsRepository
 import com.prajwalch.torrentsearch.domain.model.Category
 import com.prajwalch.torrentsearch.domain.model.SortCriteria
 import com.prajwalch.torrentsearch.domain.model.SortOptions
@@ -59,6 +60,7 @@ import com.prajwalch.torrentsearch.ui.component.NoInternetConnectionState
 import com.prajwalch.torrentsearch.ui.component.RoundedDropdownMenu
 import com.prajwalch.torrentsearch.ui.component.SortDropdownMenu
 import com.prajwalch.torrentsearch.ui.component.TorrentClientNotFoundDialog
+import com.prajwalch.torrentsearch.ui.providerpicker.ChooseSearchProvidersSheet
 import com.prajwalch.torrentsearch.ui.rememberTorrentListState
 import com.prajwalch.torrentsearch.ui.search.component.ResultsNotFoundState
 import com.prajwalch.torrentsearch.ui.search.component.SearchErrorsBottomSheet
@@ -72,6 +74,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,6 +88,17 @@ fun SearchScreen(
     viewModel: SearchViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // Shared text opens this screen directly, before any provider is chosen.
+    val providersChosen by koinInject<SettingsRepository>().providersInitialized
+        .collectAsStateWithLifecycle(initialValue = true)
+    var askForProviders by rememberSaveable { mutableStateOf(true) }
+    if (!providersChosen && askForProviders) {
+        ChooseSearchProvidersSheet(
+            onDismiss = { askForProviders = false },
+            onChosen = viewModel::refreshSearchResults,
+        )
+    }
 
     val coroutineScope = rememberCoroutineScope()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()

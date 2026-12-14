@@ -34,7 +34,6 @@ class NekoBT(private val networkClient: NetworkClient) :
     override val url = "https://nekobt.to"
     override val supportedCategories = setOf(Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = NekoBTResultsPageParser(id, name)
 

@@ -37,7 +37,6 @@ class Yts(private val networkClient: NetworkClient) :
     override val url = "https://yts.bz"
     override val supportedCategories = setOf(Category.Movies)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = true
 
     private val resultsJsonParser = YtsResultsJsonParser(id, name)
 

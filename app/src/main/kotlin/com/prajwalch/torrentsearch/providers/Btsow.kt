@@ -33,7 +33,6 @@ class Btsow(private val networkClient: NetworkClient) : SearchProvider, TorrentD
     override val url = "https://btsow.live"
     override val supportedCategories = setOf(Category.Other)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsJsonParser = BtsowResultsJsonParser(id, name, url)
 

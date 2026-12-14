@@ -30,7 +30,6 @@ class FitGirlRepacks(private val networkClient: NetworkClient) :
     override val url = "https://fitgirl-repacks.site"
     override val supportedCategories = setOf(Category.Games)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = FitGirlRepacksResultsPageParser(id, name)
 

@@ -33,7 +33,6 @@ class Torrentio(private val networkClient: NetworkClient) : SearchProvider {
     override val url = "https://torrentio.strem.fun"
     override val supportedCategories = setOf(Category.Movies, Category.Series, Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = true
 
     override suspend fun search(query: String, category: Category): List<Torrent> = emptyList()
 

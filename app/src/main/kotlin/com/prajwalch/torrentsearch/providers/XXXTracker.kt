@@ -30,7 +30,6 @@ class XXXTracker(private val networkClient: NetworkClient) :
     override val url = "https://xxxtor.com"
     override val supportedCategories = setOf(Category.Porn)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = XXXTrackerResultsPageParser(id, name)
 

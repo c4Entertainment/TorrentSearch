@@ -39,7 +39,6 @@ class Rutor(private val networkClient: NetworkClient) :
         Category.Series,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val categoryMap = mapOf(
         Category.All to 0,

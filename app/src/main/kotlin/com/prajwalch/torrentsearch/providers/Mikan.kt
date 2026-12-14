@@ -25,7 +25,6 @@ class Mikan(private val networkClient: NetworkClient) : SearchProvider, TorrentD
     override val url = "https://mikanani.me"
     override val supportedCategories = setOf(Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = MikanResultsPageParser(id, name)
 

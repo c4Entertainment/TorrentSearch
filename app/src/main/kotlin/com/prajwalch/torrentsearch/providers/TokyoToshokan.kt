@@ -40,7 +40,6 @@ class TokyoToshokan(private val networkClient: NetworkClient) :
     )
     override val safety = SearchProviderSafety.Safe
     override val isCloudflareProtected = true
-    override val enabledByDefault = true
 
     private val categoryMap = mapOf(
         Category.All to 0,

@@ -42,7 +42,6 @@ class Torrentz(private val networkClient: NetworkClient) :
         Category.Porn,
     )
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val categoryMap = mapOf(
         Category.Other to 1,

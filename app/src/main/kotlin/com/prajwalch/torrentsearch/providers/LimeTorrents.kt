@@ -47,7 +47,6 @@ class LimeTorrents(private val networkClient: NetworkClient) :
     override val safety = SearchProviderSafety.Unsafe(
         reason = R.string.limetorrents_unsafe_reason,
     )
-    override val enabledByDefault = false
 
     private val resultsPageParser = LimeTorrentsResultsPageParser(id, name)
 

@@ -46,7 +46,6 @@ class TheRarBg(private val networkClient: NetworkClient) :
     override val safety = SearchProviderSafety.Unsafe(
         reason = R.string.therarbg_unsafe_reason
     )
-    override val enabledByDefault = false
 
     private val resultsPageParser = TheRarBgResultsPageParser(id, name)
 

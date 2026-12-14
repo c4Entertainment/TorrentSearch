@@ -191,7 +191,7 @@
     <string name="search_providers_action_update_protection_status">Update protection status</string>
     <string name="search_providers_action_reset">Reset to default</string>
     <string name="search_providers_reset_to_default_title">Reset to default?</string>
-    <string name="search_providers_reset_to_default_text">Enabled search providers will reset to the default set and cookies for protection-unlocked providers will be cleared.</string>
+    <string name="search_providers_reset_to_default_text">All search providers will be disabled and cookies for protection-unlocked providers will be cleared.</string>
     <string name="search_providers_reset_to_default_button_confirm">Reset</string>
     <string name="search_providers_reset_to_default_button_dismiss">Cancel</string>
     <string name="search_providers_list_action_edit">Edit configuration</string>
@@ -284,4 +284,10 @@
     <string name="limetorrents_unsafe_reason">Not technically unsafe, but it ignores category selection. Choose carefully.</string>
     <string name="tpb_unsafe_reason">Many malware reports due to inadequate moderation.</string>
     <string name="therarbg_unsafe_reason">Clone of original RARBG with many fake torrents. Use extreme caution.</string>
+    <string name="choose_providers_title">Choose search providers</string>
+    <string name="choose_providers_text">No search provider is enabled. Pick the sites you want to search. You can change them later in Settings › Search providers.</string>
+    <string name="choose_providers_filter_hint">Filter providers</string>
+    <string name="choose_providers_none_match">No providers match.</string>
+    <string name="choose_providers_selected_count">%1$d selected</string>
+    <string name="choose_providers_confirm">Done</string>
 </resources>

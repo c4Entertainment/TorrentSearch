@@ -26,7 +26,6 @@ class TorrentKitty(private val networkClient: NetworkClient) :
     override val url = "https://torrentkitty.tv"
     override val supportedCategories = setOf(Category.Other)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = TorrentKittyResultsPageParser(id, name)
 

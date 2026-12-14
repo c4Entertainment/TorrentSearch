@@ -32,7 +32,6 @@ class MyPornClub(private val networkClient: NetworkClient) :
     override val url = "https://myporn.club"
     override val supportedCategories = setOf(Category.Porn)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = MyPornClubResultsPageParser(id, name)
 

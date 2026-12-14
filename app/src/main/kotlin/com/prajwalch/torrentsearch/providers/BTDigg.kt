@@ -24,7 +24,6 @@ class BTDigg(private val networkClient: NetworkClient) : SearchProvider, Torrent
     override val url = "https://btdig.com"
     override val supportedCategories = setOf(Category.Other)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = false
 
     private val resultsPageParser = BTDiggResultsPageParser(id, name)
 

@@ -41,7 +41,6 @@ class TorrentDatabase(private val networkClient: NetworkClient) :
     )
     override val safety = SearchProviderSafety.Safe
     override val isCloudflareProtected = true
-    override val enabledByDefault = false
 
     private val categoryMap = mapOf(
         Category.Apps to "software",

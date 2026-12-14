@@ -29,7 +29,6 @@ class AnimeTosho(private val networkClient: NetworkClient) :
     override val url = "https://animetosho.org"
     override val supportedCategories = setOf(Category.Anime)
     override val safety = SearchProviderSafety.Safe
-    override val enabledByDefault = true
 
     private val resultsPageParser = AnimeToshoResultsPageParser(id, name)
 
